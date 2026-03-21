@@ -1,4 +1,19 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { join } from 'path';
 
-// https://vitejs.dev/config
-export default defineConfig({});
+export default defineConfig({
+  plugins: [react()],
+
+  root: process.cwd(), 
+  base: './',
+  build: {
+    outDir: '.vite/renderer/main_window',
+  },
+  server: {
+    fs: {
+
+      allow: ['..']
+    }
+  }
+});
