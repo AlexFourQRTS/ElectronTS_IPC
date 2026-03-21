@@ -20,6 +20,15 @@ The codebase follows industry-standard design patterns to ensure maintainability
 ## How to Run
 
 Launch the application in development mode with Hot Module Replacement (HMR):
+
+```bash
+git clone https://github.com/AlexFourQRTS/ElectronTS_IPC.git
+```
+
+```bash
+npm install
+```
+
 ```bash
 npm run start
 ```
