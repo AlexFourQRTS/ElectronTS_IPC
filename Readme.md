@@ -1,17 +1,28 @@
-Electron
-TS - Easy - Medium - Hard
-IPC
-OOP
-Declarativ
-SOLID
-DRY
-KISS
-Yagni
+# Electron TypeScript Desktop App
 
-#how run
+A professional-grade boilerplate integrating **Electron**, **React**, and **Vite**. This project demonstrates a secure architecture with strict process separation and scalable code standards.
 
-npm run start - dev start
+## Technical Architecture
 
-how its build
+* **Process Communication:** Secure **IPC Bridge** implementation via `contextBridge` and `preload` scripts.
+* **State Management:** **Declarative UI** approach using React 19.
+* **Type Safety:** **TypeScript** implementation covering Easy, Medium, and Hard complexity levels (Generics, Async handling, and IPC Typing).
 
+## Engineering Principles
+
+The codebase follows industry-standard design patterns to ensure maintainability:
+* **OOP**: Class-based structures for main process and window lifecycles.
+* **SOLID**: Decoupled modules for single-responsibility logic.
+* **Clean Code**: Strict adherence to **DRY**, **KISS**, and **YAGNI** to avoid over-engineering.
+
+---
+
+## How to Run
+
+Launch the application in development mode with Hot Module Replacement (HMR):
+```bash
+npm run start
+
+## How to build
+```bash
 npm run make
