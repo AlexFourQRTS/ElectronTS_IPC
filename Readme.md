@@ -1,4 +1,4 @@
-# Electron TypeScript Desktop App
+# Electron TypeScript React Vite Desktop App
 
 A professional-grade boilerplate integrating **Electron**, **React**, and **Vite**. This project demonstrates a secure architecture with strict process separation and scalable code standards.
 
@@ -22,7 +22,11 @@ The codebase follows industry-standard design patterns to ensure maintainability
 Launch the application in development mode with Hot Module Replacement (HMR):
 ```bash
 npm run start
+```
 
-## How to build
+## How to build 
+
 ```bash
 npm run make
+
+```
