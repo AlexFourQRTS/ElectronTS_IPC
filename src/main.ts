@@ -6,10 +6,7 @@ declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
 declare const MAIN_WINDOW_VITE_NAME: string;
 
 
-if (require('electron-squirrel-startup')) {
-  app.quit();
-}
-
+if (require('electron-squirrel-startup')) app.quit();
 
 ipcMain.on('message-from-ui', (event, arg: string) => {
   console.log('Получено из React:', arg);
@@ -22,7 +19,7 @@ const createWindow = (): void => {
     height: 800,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true, 
+      contextIsolation: true,
       nodeIntegration: false,
     },
   });
@@ -39,13 +36,9 @@ const createWindow = (): void => {
 app.on('ready', createWindow);
 
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
+  if (process.platform !== 'darwin') app.quit();
 });
 
 app.on('activate', () => {
-  if (BrowserWindow.getAllWindows().length === 0) {
-    createWindow();
-  }
+  if (BrowserWindow.getAllWindows().length === 0) createWindow();
 });
