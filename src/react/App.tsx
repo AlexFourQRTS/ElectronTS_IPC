@@ -19,7 +19,7 @@ import React, { useState, useEffect } from 'react';
 export const AppContent = () => {
 
   const dispatch = useDispatch();
-  const { items, ipcStatus } = useSelector((state: RootState) => state.data);
+  const { ipcStatus, count } = useSelector((state: RootState) => state.data);
 
   useEffect(() => {
     const unsubscribe = window.electronAPI.onReply((_event, arg) => {
@@ -43,7 +43,7 @@ export const AppContent = () => {
           </Typography>
 
           <Typography sx={{ m: 5, p: 4, textAlign: 'center', }} color="primary" gutterBottom>
-            {ipcStatus}
+            {ipcStatus} : {count}
           </Typography>
 
           <Routes>
