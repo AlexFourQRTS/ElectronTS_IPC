@@ -13,36 +13,67 @@ import { SettingsPage } from './page/Setting/SettingPage';
 import { ListPage } from './page/List/ListPage';
 import { HomePage } from './page/Home/HomePage';
 import { Navbar } from './common/Navbar';
+import React, { useState, useEffect } from 'react';
 
-const darkTheme = createTheme({ palette: { mode: 'dark', primary: { main: '#00e676' }, background: { default: '#0a1929', paper: '#132f4c' } }, });
 
-export const App = () => (
-  <Provider store={store}>
-    <ThemeProvider theme={darkTheme}>
+export const AppContent = () => {
 
-      <CssBaseline />
-      <Router>
-        <Container maxWidth="sm" sx={{ display: 'flex', flexDirection: 'column',
-          justifyContent: 'center', alignItems: 'center',
-          gap: 2 }}>
+  const dispatch = useDispatch();
+  const { items, ipcStatus } = useSelector((state: RootState) => state.data);
 
-          <Paper sx={{ m: 5, p: 4, textAlign: 'center', borderRadius: 2 }}>
-            <Typography variant="h4" fontWeight="bold">
-              <Navbar />
-            </Typography>
+  useEffect(() => {
+    const unsubscribe = window.electronAPI.onReply((_event, arg) => {
+      dispatch(setIpcStatus(`IPC Toast : ${arg}`));
+    });
 
-            <Routes>
+    return () => unsubscribe();
+  }, [dispatch]);
 
-              <Route path="/" element={<HomePage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/list" element={<ListPage />} />
+  return (
+    <Router>
+      <Container maxWidth="sm" sx={{
+        display: 'flex', flexDirection: 'column',
+        justifyContent: 'center', alignItems: 'center',
+        gap: 2
+      }}>
+        <Paper sx={{ m: 5, p: 4, textAlign: 'center', borderRadius: 2 }}>
+          
+          <Typography variant="h4" fontWeight="bold">
+            <Navbar />
+          </Typography>
 
-            </Routes>
+          <Typography sx={{ m: 5, p: 4, textAlign: 'center', }} color="primary" gutterBottom>
+            {ipcStatus}
+          </Typography>
 
-          </Paper>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/list" element={<ListPage />} />
+          </Routes>
+        </Paper>
+      </Container>
+    </Router>
+  )
+}
 
-        </Container>
-      </Router>
-    </ThemeProvider>
-  </Provider>
-);
+
+
+
+
+
+
+
+
+
+export const App = () => {
+  const darkTheme = createTheme({ palette: { mode: 'dark', primary: { main: '#00e676' }, background: { default: '#0a1929', paper: '#132f4c' } }, });
+  return (
+    <Provider store={store}>
+      <ThemeProvider theme={darkTheme}>
+        <CssBaseline />
+        <AppContent />
+      </ThemeProvider>
+    </Provider>
+  );
+}

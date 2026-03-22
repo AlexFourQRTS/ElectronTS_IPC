@@ -12,12 +12,12 @@ export const ListPage = () => (
 
     <Container maxWidth="sm" sx={{ m: 3, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
 
-        <Typography variant="h5" gutterBottom>ListPage</Typography>
+
+        <Typography variant="h6" color="primary" gutterBottom> ListPage</Typography>
+
 
         <Typography variant="body2" sx={{ mb: 3 }}>
             Lorem ipsum dolor sit amet.
         </Typography>
     </Container>
-
-
 );

@@ -10,11 +10,13 @@ import {
 export const SettingsPage = () => (
     <Container maxWidth="sm" sx={{ m: 3, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 2 }}>
 
-        <Typography variant="h5" gutterBottom>
+        <Typography variant="h6" color="primary" gutterBottom>
             Settings Page
         </Typography>
+
         <Typography variant="body2" sx={{ mb: 3 }}>
-            Data is preserved in Redux while you navigate!</Typography>
+            Data is preserved in Redux while you navigate!
+        </Typography>
 
     </Container>
 );
