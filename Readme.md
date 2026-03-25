@@ -33,6 +33,13 @@ npm install
 npm run start
 ```
 
+## How to check
+
+ ```bash
+npm run lint
+
+```
+
 ## How to build 
 
 ```bash
