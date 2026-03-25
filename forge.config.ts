@@ -10,10 +10,15 @@ import path from 'path';
 
 const config: ForgeConfig = {
   packagerConfig: {
-    asar: true,
+    asar: {
+      unpack: '**/node_modules/reflect-metadata/**/*'
+    },
+
+    ignore: [/node_modules\/(?!reflect-metadata)/], 
+    
     extraResource: [
-      path.join(__dirname, 'back-end/dist') 
-    ],
+      path.join(__dirname, 'back-end')
+    ]
   },
   rebuildConfig: {},
   makers: [
@@ -51,7 +56,7 @@ const config: ForgeConfig = {
       [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
       [FuseV1Options.EnableNodeCliInspectArguments]: false,
       [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
-      [FuseV1Options.OnlyLoadAppFromAsar]: false,
+      [FuseV1Options.OnlyLoadAppFromAsar]: false, 
     }),
   ],
 };

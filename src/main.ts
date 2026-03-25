@@ -1,76 +1,57 @@
-import 'reflect-metadata';
 import path from 'path';
 import { app, BrowserWindow, dialog } from 'electron';
 import { registerIpcHandlers } from './main/ipcHandlers';
 
-if (require('electron-squirrel-startup')) {
-  app.quit();
-  process.exit(0);
-}
+if (require('electron-squirrel-startup')) app.quit();
 
 const gotTheLock = app.requestSingleInstanceLock();
 
 if (!gotTheLock) {
   app.quit();
-  process.exit(0);
 } else {
   declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
   declare const MAIN_WINDOW_VITE_NAME: string;
 
   let mainWindow: BrowserWindow | null = null;
 
-  const createWindow = (): void => {
-    mainWindow = new BrowserWindow({
-      width: 1200,
-      height: 800,
-      webPreferences: {
-        preload: path.join(__dirname, 'preload.js'),
-        contextIsolation: true,
-        nodeIntegration: false,
-      },
-    });
 
-    if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
-      mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
-    } else {
-      mainWindow.loadFile(path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`));
-    }
+  const backendPath = path.join(process.resourcesPath, 'back-end', 'dist', 'main.js');
 
-    mainWindow.on('closed', () => {
-      mainWindow = null;
-    });
-  };
-
-
-  const backendPath = app.isPackaged
-    ? path.join(process.resourcesPath, 'dist', 'main.js')
-    : path.join(__dirname, '../../back-end/dist/main.js');
-
-  app.whenReady().then(async () => {
+  app.whenReady().then(() => {
     registerIpcHandlers();
-    
-    try {
 
-      require(backendPath);
-      
-      if (app.isPackaged) {
-        console.log('Backend loaded from:', backendPath);
+    if (app.isPackaged) {
+      try {
+        require(backendPath);
+      } catch (err: any) {
+        dialog.showErrorBox('Backend Error', `Path: ${backendPath}\n\n${err.message}`);
       }
-    } catch (err: any) {
-а
-      dialog.showErrorBox('Ошибка запуска бэкенда', `Путь: ${backendPath}\n\n${err.stack || err}`);
+    } else {
+      console.log('--- DEV MODE: Backend should be running in a separate terminal ---');
     }
-    
-    createWindow();
 
-    app.on('activate', () => {
-      if (BrowserWindow.getAllWindows().length === 0) createWindow();
-    });
+    const createWindow = () => {
+      mainWindow = new BrowserWindow({
+        width: 1200,
+        height: 800,
+        webPreferences: {
+          preload: path.join(__dirname, 'preload.js'),
+          contextIsolation: true,
+          nodeIntegration: false,
+        },
+      });
+
+      if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
+        mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
+      } else {
+        mainWindow.loadFile(path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`));
+      }
+    };
+
+    createWindow();
+  });
+
+  app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') app.quit();
   });
 }
-
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
-});
