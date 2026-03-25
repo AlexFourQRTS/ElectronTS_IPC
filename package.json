@@ -7,6 +7,8 @@
   "private": true,
   "scripts": {
     "start": "electron-forge start",
+    "server": "npm run start:dev --prefix back-end",
+    "dev": "concurrently -k \"npm run server\" \"npm run start\"",
     "package": "electron-forge package",
     "make": "electron-forge make",
     "publish": "electron-forge publish",
@@ -34,23 +36,36 @@
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
     "electron": "41.0.3",
     "eslint": "^8.57.1",
     "eslint-plugin-import": "^2.32.0",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "vite": "^8.0.1"
+    "vite": "^8.0.1",
+    "vite-tsconfig-paths": "^6.1.1"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^7.3.9",
     "@mui/material": "^7.3.9",
+    "@nestjs/common": "^11.1.17",
+    "@nestjs/core": "^11.1.17",
+    "@nestjs/platform-express": "^11.1.17",
+    "@nestjs/typeorm": "^11.0.0",
     "@reduxjs/toolkit": "^2.11.2",
     "electron-squirrel-startup": "^1.0.1",
+    "electron-store": "^11.0.2",
     "fs": "^0.0.1-security",
+    "module-alias": "^2.3.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-redux": "^9.2.0",
-    "react-router-dom": "^7.13.1"
+    "react-router-dom": "^7.13.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sqlite3": "^5.1.7",
+    "typeorm": "^0.3.28"
   }
 }
