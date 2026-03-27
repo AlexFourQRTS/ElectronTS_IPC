@@ -1,6 +1,10 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
-
+contextBridge.exposeInMainWorld('dbConfig', {
+  savePath: (path: string) => ipcRenderer.send('save-db-path', path),
+  getPath: () => ipcRenderer.invoke('get-db-path'),
+  selectFile: () => ipcRenderer.invoke('select-file'), 
+});
 
 contextBridge.exposeInMainWorld('electronAPI', {
 

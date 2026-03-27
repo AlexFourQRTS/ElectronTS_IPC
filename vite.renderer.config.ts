@@ -4,15 +4,18 @@ import { join } from 'path';
 
 export default defineConfig({
   plugins: [react()],
-
   root: process.cwd(), 
   base: './',
+  resolve: {
+    alias: {
+      'src': join(__dirname, 'src')
+    }
+  },
   build: {
     outDir: '.vite/renderer/main_window',
   },
   server: {
     fs: {
-
       allow: ['..']
     }
   }

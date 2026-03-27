@@ -1,7 +1,7 @@
-// src/FileManager.ts
 import { ipcMain, IpcMainEvent } from 'electron';
 import fs from 'fs';
 import path from 'path';
+const  FILEPATH = 'C'
 
 export class FileManager {
     constructor() {

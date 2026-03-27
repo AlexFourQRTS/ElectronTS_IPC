@@ -30,7 +30,11 @@ npm install
 ```
 
 ```bash
-npm run start
+cd back-end
+npm i
+cd ..
+npm i
+npm run dev
 ```
 
 ## How to check
@@ -43,6 +47,10 @@ npm run lint
 ## How to build 
 
 ```bash
+cd back-end
+npm i
+npm run build
+cd ..
 npm run make
 
 ```

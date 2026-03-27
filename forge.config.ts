@@ -6,10 +6,19 @@ import { MakerRpm } from '@electron-forge/maker-rpm';
 import { VitePlugin } from '@electron-forge/plugin-vite';
 import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import { FuseV1Options, FuseVersion } from '@electron/fuses';
+import path from 'path';
 
 const config: ForgeConfig = {
   packagerConfig: {
-    asar: true,
+    asar: {
+      unpack: '**/node_modules/reflect-metadata/**/*'
+    },
+
+    ignore: [/node_modules\/(?!reflect-metadata)/], 
+    
+    extraResource: [
+      path.join(__dirname, 'back-end')
+    ]
   },
   rebuildConfig: {},
   makers: [
@@ -20,10 +29,8 @@ const config: ForgeConfig = {
   ],
   plugins: [
     new VitePlugin({
-
       build: [
         {
-         
           entry: 'src/main.ts',
           config: 'vite.main.config.ts',
           target: 'main',
@@ -49,7 +56,7 @@ const config: ForgeConfig = {
       [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
       [FuseV1Options.EnableNodeCliInspectArguments]: false,
       [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
-      [FuseV1Options.OnlyLoadAppFromAsar]: true,
+      [FuseV1Options.OnlyLoadAppFromAsar]: false, 
     }),
   ],
 };

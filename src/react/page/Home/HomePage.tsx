@@ -32,12 +32,9 @@ export const HomePage = () => {
 
         dispatch(addItem(input));
 
-        // window.electronAPI.sendMessage(`Added item: ${input}`);
-        // window.electronAPI.readFile('test.txt');
-
 
         // 001 F_IPC
-        window.electronAPI.writeFile({ path: "./src/server/output", content: input })
+        window.electronAPI.writeFile({ path: "./server/output", content: input })
         setInput('');
     };
 

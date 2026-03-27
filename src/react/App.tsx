@@ -9,7 +9,7 @@ import {
 import { store, RootState, addItem, updateItem, deleteItem, setIpcStatus } from './store/store';
 
 // Page
-import { SettingsPage } from './page/Setting/SettingPage';
+import { SettingPage } from './page/Setting/SettingPage';
 import { ListPage } from './page/List/ListPage';
 import { HomePage } from './page/Home/HomePage';
 import { Navbar } from './common/Navbar';
@@ -40,7 +40,10 @@ export const AppContent = () => {
           
           <Typography variant="h4" fontWeight="bold">
             <Navbar />
+           
           </Typography>
+
+           
 
           <Typography sx={{ m: 5, p: 4, textAlign: 'center', }} color="primary" gutterBottom>
             {ipcStatus} : {count}
@@ -48,10 +51,11 @@ export const AppContent = () => {
 
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/settings" element={<SettingPage />} />
             <Route path="/list" element={<ListPage />} />
           </Routes>
         </Paper>
+        
       </Container>
     </Router>
   )

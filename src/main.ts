@@ -1,53 +1,57 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'path';
-import { FileManager } from './server/FileManager';
-
-declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
-declare const MAIN_WINDOW_VITE_NAME: string;
-
-
-
-const createWindow = (): void => {
-  const mainWindow = new BrowserWindow({
-    width: 800,
-    height: 600,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-      contextIsolation: true,
-      nodeIntegration: false,
-    },
-  });
-
-  if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
-    mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
-  } else {
-    mainWindow.loadFile(path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`));
-  }
-
-  // mainWindow.webContents.openDevTools();
-};
-
-
-
-app.on('ready', createWindow);
-
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
-});
-
-app.on('activate', () => {
-  if (BrowserWindow.getAllWindows().length === 0) createWindow();
-});
+import { app, BrowserWindow, dialog } from 'electron';
+import { registerIpcHandlers } from './main/ipcHandlers';
 
 if (require('electron-squirrel-startup')) app.quit();
 
-// 003 F_IPC
-new FileManager();
+const gotTheLock = app.requestSingleInstanceLock();
 
-// 005 F_IPC
-ipcMain.on('ToastUI', (event, arg: string) => {
-  event.reply('ToastUI', `IPC Toast: ${arg}`);
-});
+if (!gotTheLock) {
+  app.quit();
+} else {
+  declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
+  declare const MAIN_WINDOW_VITE_NAME: string;
+
+  let mainWindow: BrowserWindow | null = null;
 
 
+  const backendPath = path.join(process.resourcesPath, 'back-end', 'dist', 'main.js');
 
+  app.whenReady().then(() => {
+    registerIpcHandlers();
+
+    if (app.isPackaged) {
+      try {
+        require(backendPath);
+      } catch (err: any) {
+        dialog.showErrorBox('Backend Error', `Path: ${backendPath}\n\n${err.message}`);
+      }
+    } else {
+      console.log('--- DEV MODE: Backend should be running in a separate terminal ---');
+    }
+
+    const createWindow = () => {
+      mainWindow = new BrowserWindow({
+        width: 1200,
+        height: 800,
+        webPreferences: {
+          preload: path.join(__dirname, 'preload.js'),
+          contextIsolation: true,
+          nodeIntegration: false,
+        },
+      });
+
+      if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
+        mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
+      } else {
+        mainWindow.loadFile(path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`));
+      }
+    };
+
+    createWindow();
+  });
+
+  app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') app.quit();
+  });
+}

@@ -18,5 +18,10 @@ export interface IElectronAPI {
 declare global {
   interface Window {
     electronAPI: IElectronAPI;
+    dbConfig: {
+      getPath: () => Promise<string>;
+      savePath: (path: string) => void;
+      selectFile: () => Promise<string | null>;
+    };
   }
 }
