@@ -31,7 +31,7 @@ export const AppContent = () => {
 
   return (
     <Router>
-      <Container maxWidth="sm" sx={{
+      <Container maxWidth='xl' sx={{ maxWidth : 1700,
         display: 'flex', flexDirection: 'column',
         justifyContent: 'center', alignItems: 'center',
         gap: 2
@@ -40,7 +40,6 @@ export const AppContent = () => {
           
           <Typography variant="h4" fontWeight="bold">
             <Navbar />
-           
           </Typography>
 
            
@@ -60,13 +59,6 @@ export const AppContent = () => {
     </Router>
   )
 }
-
-
-
-
-
-
-
 
 
 

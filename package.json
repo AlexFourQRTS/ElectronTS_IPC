@@ -1,8 +1,8 @@
 {
-  "name": "perfect",
-  "productName": "perfect",
+  "name": "perfect_road_map",
+  "productName": "Perfect Road Map",
   "version": "1.0.0",
-  "description": "My Electron application description",
+  "description": "Perfect Road Map",
   "main": ".vite/build/main.js",
   "private": true,
   "scripts": {

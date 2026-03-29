@@ -9,7 +9,9 @@ const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
   app.quit();
 } else {
+  // @ts-ignore
   declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
+  // @ts-ignore
   declare const MAIN_WINDOW_VITE_NAME: string;
 
   let mainWindow: BrowserWindow | null = null;
@@ -32,8 +34,8 @@ if (!gotTheLock) {
 
     const createWindow = () => {
       mainWindow = new BrowserWindow({
-        width: 1200,
-        height: 800,
+        width: 1800,
+        height: 900,
         webPreferences: {
           preload: path.join(__dirname, 'preload.js'),
           contextIsolation: true,
